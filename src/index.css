@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Quicksand:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 340 30% 97%;
+    --foreground: 340 30% 15%;
+
+    --card: 340 40% 98%;
+    --card-foreground: 340 30% 15%;
+
+    --popover: 340 40% 98%;
+    --popover-foreground: 340 30% 15%;
+
+    --primary: 340 65% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 280 40% 75%;
+    --secondary-foreground: 280 40% 20%;
+
+    --muted: 340 20% 90%;
+    --muted-foreground: 340 15% 45%;
+
+    --accent: 15 70% 75%;
+    --accent-foreground: 15 70% 20%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 340 30% 85%;
+    --input: 340 30% 85%;
+    --ring: 340 65% 65%;
+
+    --radius: 1rem;
+
+    /* Custom romantic colors */
+    --rose: 340 65% 65%;
+    --rose-light: 340 60% 85%;
+    --rose-glow: 340 80% 75%;
+    --lavender: 280 40% 75%;
+    --lavender-light: 280 35% 90%;
+    --peach: 15 70% 80%;
+    --cream: 40 30% 96%;
+    
+    /* Gradients */
+    --gradient-romantic: linear-gradient(135deg, hsl(340, 60%, 92%) 0%, hsl(280, 40%, 92%) 50%, hsl(340, 50%, 95%) 100%);
+    --gradient-glow: radial-gradient(circle, hsl(340, 80%, 85%, 0.6) 0%, transparent 70%);
+    --gradient-hero: linear-gradient(180deg, hsl(340, 50%, 95%) 0%, hsl(280, 35%, 93%) 50%, hsl(340, 45%, 96%) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px hsl(340, 60%, 70%, 0.2);
+    --shadow-glow: 0 0 40px hsl(340, 80%, 75%, 0.4);
+    --shadow-heart: 0 0 30px hsl(340, 80%, 70%, 0.5);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 340 20% 8%;
+    --foreground: 340 20% 95%;
+
+    --card: 340 20% 12%;
+    --card-foreground: 340 20% 95%;
+
+    --popover: 340 20% 12%;
+    --popover-foreground: 340 20% 95%;
+
+    --primary: 340 65% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 280 35% 30%;
+    --secondary-foreground: 280 30% 90%;
+
+    --muted: 340 15% 20%;
+    --muted-foreground: 340 15% 65%;
+
+    --accent: 15 50% 40%;
+    --accent-foreground: 15 50% 95%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 340 20% 20%;
+    --input: 340 20% 20%;
+    --ring: 340 65% 60%;
+
+    --rose: 340 65% 60%;
+    --rose-light: 340 50% 25%;
+    --lavender: 280 35% 50%;
+    --lavender-light: 280 30% 20%;
+    --peach: 15 50% 45%;
+    --cream: 40 20% 12%;
+
+    --gradient-romantic: linear-gradient(135deg, hsl(340, 30%, 12%) 0%, hsl(280, 25%, 15%) 50%, hsl(340, 25%, 10%) 100%);
+    --gradient-glow: radial-gradient(circle, hsl(340, 60%, 40%, 0.3) 0%, transparent 70%);
+    --gradient-hero: linear-gradient(180deg, hsl(340, 25%, 10%) 0%, hsl(280, 20%, 12%) 50%, hsl(340, 20%, 8%) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .romantic-page {
+    @apply min-h-screen flex flex-col items-center justify-center px-6 py-12;
+    background: var(--gradient-hero);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .romantic-page::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: var(--gradient-glow);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .romantic-card {
+    @apply relative z-10 text-center max-w-2xl mx-auto;
+  }
+
+  .romantic-title {
+    @apply text-4xl md:text-5xl lg:text-6xl font-display font-semibold text-foreground mb-6;
+    text-shadow: 0 2px 20px hsl(340, 60%, 70%, 0.3);
+  }
+
+  .romantic-text {
+    @apply text-lg md:text-xl text-muted-foreground leading-relaxed mb-8 font-body;
+  }
+
+  .glow-effect {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .text-gradient-romantic {
+    background: linear-gradient(135deg, hsl(var(--rose)) 0%, hsl(var(--lavender)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Animations */
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 20px hsl(340, 80%, 70%, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 40px hsl(340, 80%, 70%, 0.8));
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes float-heart {
+  0% {
+    transform: translateY(100vh) rotate(0deg) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-20vh) rotate(360deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.15);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.15);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 1s ease-out forwards;
+}
+
+.animate-fade-in-up-delay-1 {
+  animation: fade-in-up 1s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-up-delay-2 {
+  animation: fade-in-up 1s ease-out 0.4s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-up-delay-3 {
+  animation: fade-in-up 1s ease-out 0.6s forwards;
+  opacity: 0;
+}
+
+.animate-float-heart {
+  animation: float-heart linear infinite;
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
